@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 
-function renderInline(text, keyPrefix) {
+function renderBold(text, keyPrefix) {
   const parts = [];
   const re = /\*\*(.+?)\*\*/g;
   let last = 0;
@@ -21,6 +21,53 @@ function renderInline(text, keyPrefix) {
   if (last < text.length) {
     parts.push(
       <Fragment key={`${keyPrefix}-t-end`}>{text.slice(last)}</Fragment>
+    );
+  }
+  return parts.length ? parts : text;
+}
+
+function trimUrl(raw) {
+  return raw.replace(/[),.;:!?]+$/g, "");
+}
+
+function renderInline(text, keyPrefix) {
+  const parts = [];
+  const re =
+    /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s<]+)/g;
+  let last = 0;
+  let match;
+  let i = 0;
+  while ((match = re.exec(text)) !== null) {
+    if (match.index > last) {
+      parts.push(
+        <Fragment key={`${keyPrefix}-pre-${i}`}>
+          {renderBold(text.slice(last, match.index), `${keyPrefix}-pre-${i}`)}
+        </Fragment>
+      );
+    }
+    const label = match[1];
+    const href = label ? match[2] : trimUrl(match[3]);
+    const visible = label || href;
+    const consumed = label ? match[0].length : href.length;
+    parts.push(
+      <a
+        key={`${keyPrefix}-a-${i}`}
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {visible}
+      </a>
+    );
+    last = match.index + consumed;
+    i += 1;
+    re.lastIndex = last;
+  }
+  if (last < text.length) {
+    parts.push(
+      <Fragment key={`${keyPrefix}-post`}>
+        {renderBold(text.slice(last), `${keyPrefix}-post`)}
+      </Fragment>
     );
   }
   return parts.length ? parts : text;
