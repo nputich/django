@@ -1,6 +1,6 @@
 Effective Date: October 6, 2026
 
-Last Updated: October 6, 2026
+Last Updated: November 29, 2026
 
 These Terms of Service ("Terms") are an agreement between you and WolfPack Management & Information Services, LLC, a North Carolina limited liability company doing business as CommuniBetter ("CommuniBetter," "we," "us," or "our"). They govern https://CommuniBetter.com, its hosted communities and organization pages, and the features and related services that we actually make available (the "Services"). The Services are intended for organizations and adults throughout the United States. Mentioning a possible feature does not authorize its use before it is available or mean that it is included in the launch.
 
@@ -13,6 +13,8 @@ Read these Terms before creating an account, administering an organization, or s
 You must accept these Terms before creating an account or submitting content through a feature requiring acceptance. We may retain a record of your acceptance and the version accepted. Additional terms apply only when presented to you and accepted as required. See Section 10.5 for the order of precedence.
 
 Our Privacy Policy explains how personal information is collected, used, disclosed, retained, and protected. It applies to our information practices. Acceptance of these Terms is not consent to an otherwise unlawful use of personal information and does not waive privacy rights or substitute for any separate consent required by law.
+
+The Services use YouTube API Services. By using CommuniBetter, you are agreeing to be bound by the YouTube Terms of Service, available at https://www.youtube.com/t/terms.
 
 ### 1.2 Eligibility
 
@@ -444,7 +446,17 @@ Your use of or interaction with a Third-Party Service may create a separate lega
 
 CommuniBetter is not responsible for losses or disputes arising from your use of or reliance upon a Third-Party Service, except to the extent responsibility cannot lawfully be excluded. CommuniBetter remains responsible for its own conduct and for obligations imposed directly upon CommuniBetter by applicable law or an applicable agreement.
 
-### 7.6 No Guarantee of Availability
+### 7.6 YouTube API Services
+
+CommuniBetter uses YouTube API Services so that users can connect a Google account, verify YouTube channel ownership, and display channel information, including on Map Search listings.
+
+By using CommuniBetter, you are agreeing to be bound by the YouTube Terms of Service. The YouTube Terms of Service are available at https://www.youtube.com/t/terms.
+
+Google's privacy practices are described in the Google Privacy Policy at https://policies.google.com/privacy.
+
+You may revoke CommuniBetter's access to your Google Account at any time in your Google Account permissions. You may also remove connected YouTube channels in Account settings. Handling of YouTube API data, including deletion within 7 days, is described in the Privacy Policy.
+
+### 7.7 No Guarantee of Availability
 
 CommuniBetter does not guarantee that a particular payment method, donation link, integration, provider, or transaction-related feature will remain available. CommuniBetter may add, replace, restrict, suspend, or discontinue any such functionality as provided in Section 3.
 
