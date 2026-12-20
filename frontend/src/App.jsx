@@ -51,6 +51,7 @@ import OrgInboxPage from "./pages/OrgInboxPage";
 import PublicProfilePage from "./pages/PublicProfilePage";
 import MapSearchPage from "./pages/MapSearchPage";
 import ProtectedRoute from "./components/ProtectedRoute";
+import BugReportButton from "./components/BugReportButton";
 import { clearAuth } from "./auth";
 import { UNDER_CONSTRUCTION_ROUTES } from "./constants/siteLinks";
 
@@ -346,6 +347,7 @@ function App() {
         />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <BugReportButton />
     </BrowserRouter>
   );
 }
