@@ -1618,3 +1618,18 @@ class ContactSubmissionSerializer(serializers.Serializer):
     email = serializers.EmailField(max_length=254)
     subject = serializers.CharField(max_length=200)
     message = serializers.CharField(max_length=2000)
+
+
+class BugReportSerializer(serializers.Serializer):
+    description = serializers.CharField(max_length=2000)
+    email = serializers.EmailField(max_length=254, required=False, allow_blank=True)
+    page_url = serializers.CharField(max_length=500, required=False, allow_blank=True)
+    user_agent = serializers.CharField(max_length=500, required=False, allow_blank=True)
+    screen = serializers.CharField(max_length=50, required=False, allow_blank=True)
+    recent_errors = serializers.ListField(
+        child=serializers.CharField(max_length=300, allow_blank=True),
+        required=False,
+        max_length=5,
+    )
+    # Honeypot: real users never see or fill this field.
+    website = serializers.CharField(required=False, allow_blank=True)

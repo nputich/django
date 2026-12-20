@@ -1,5 +1,6 @@
 from django.urls import path
 from . import views
+from . import bug_report_views
 from . import profile_board_views
 from . import directory_views
 from . import directory_placement_views
@@ -667,6 +668,7 @@ urlpatterns = [
         name="org-inbox-decline",
     ),
     path("contact/", views.ContactSubmitView.as_view(), name="contact-submit"),
+    path("bug-report/", bug_report_views.BugReportView.as_view(), name="bug-report"),
     path("me/plugins/", plugin_views.PluginCatalogView.as_view(), name="me-plugins"),
     path(
         "me/plugins/access-requests/",
